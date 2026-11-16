@@ -46,7 +46,18 @@
             </button>
           </div>
           <div v-if="htmlLayoutMarkup" data-html-layout @click="onContentClick" v-html="htmlLayoutMarkup" />
-          <p v-else class="text-sm text-gray-500">This page has no custom HTML yet.</p>
+          <p v-else-if="!isCommunityHouseCalendar" class="text-sm text-gray-500">This page has no custom HTML yet.</p>
+          <div
+            v-if="isCommunityHouseCalendar"
+            class="not-prose mt-6 overflow-hidden rounded-xl border border-gray-200 bg-white p-3 shadow-sm"
+          >
+            <iframe
+              :src="communityHouseCalendarEmbedUrl"
+              class="h-[75vh] w-full rounded-lg border-0"
+              title="Community House calendar"
+              loading="lazy"
+            />
+          </div>
         </article>
         <article v-else>
           <nav
@@ -239,12 +250,24 @@
               <ConnectInlineForm v-else :slug="segment.value" />
             </template>
           </div>
-          <div v-else-if="effectivePage?.content" class="prose prose-gray max-w-3xl text-gray-600">
+          <div v-else-if="effectivePage?.content && !isCommunityHouseCalendar" class="prose prose-gray max-w-3xl text-gray-600">
             <p>Content format is not supported for display.</p>
           </div>
 
+          <div
+            v-if="isCommunityHouseCalendar"
+            class="not-prose mt-6 overflow-hidden rounded-xl border border-gray-200 bg-white p-3 shadow-sm"
+          >
+            <iframe
+              :src="communityHouseCalendarEmbedUrl"
+              class="h-[75vh] w-full rounded-lg border-0"
+              title="Community House calendar"
+              loading="lazy"
+            />
+          </div>
+
           <p
-            v-if="!hasSectionNav && !renderedContentSegments.length && !contacts.length && !isTreeLoading"
+            v-if="!hasSectionNav && !renderedContentSegments.length && !contacts.length && !isTreeLoading && !isCommunityHouseCalendar"
             class="text-sm text-gray-500"
           >
             Browse sub-pages in this section using the menu on the left.
@@ -338,6 +361,15 @@ import {
 } from '~/utils/connectVideosCollectionHtml'
 
 const route = useRoute()
+
+const COMMUNITY_HOUSE_CALENDAR_PATH = '/community-house/community-house-calendar'
+const communityHouseCalendarEmbedUrl =
+  'https://calendar.google.com/calendar/embed?showTitle=0&mode=MONTH&wkst=1&bgcolor=%23FFFFFF&src=asburyseminary.edu_v5qfkhk3gj1sn3t16iskfcir1c%40group.calendar.google.com&color=%235F6B02&ctz=America%2FNew_York'
+
+const isCommunityHouseCalendar = computed(() => {
+  const path = route.path.replace(/\/$/, '') || '/'
+  return path === COMMUNITY_HOUSE_CALENDAR_PATH
+})
 const runtimeConfig = useRuntimeConfig()
 const {
   isFacultyHubRoute,
