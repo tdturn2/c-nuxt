@@ -62,10 +62,11 @@
               </select>
             </div>
             <div>
-              <label for="jobCategory" class="block text-sm font-medium text-gray-700 mb-1">Job category</label>
+              <label for="jobCategory" class="block text-sm font-medium text-gray-700 mb-1">Job category <span class="text-red-500">*</span></label>
               <select
                 id="jobCategory"
                 v-model="form.jobCategory"
+                required
                 class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm bg-white focus:border-[rgba(13,94,130,1)] focus:outline-none focus:ring-1 focus:ring-[rgba(13,94,130,1)]"
               >
                 <option value="">Select</option>
@@ -185,22 +186,22 @@ const form = ref({
 
 const jobCategoryOptions = [
   { value: 'administration', label: 'Administration' },
-  { value: 'advancement', label: 'Advancement' },
-  { value: 'alumni_relations', label: 'Alumni Relations' },
-  { value: 'communications', label: 'Communications' },
-  { value: 'development', label: 'Development' },
-  { value: 'enrollment', label: 'Enrollment' },
-  { value: 'faculty', label: 'Faculty' },
+  { value: 'chaplain', label: 'Chaplain' },
+  { value: 'christian_education', label: 'Christian Education' },
+  { value: 'counseling', label: 'Counseling' },
   { value: 'finance', label: 'Finance' },
-  { value: 'human_resources', label: 'Human Resources' },
-  { value: 'information_technology', label: 'Information Technology' },
-  { value: 'library', label: 'Library' },
-  { value: 'marketing', label: 'Marketing' },
-  { value: 'ministry', label: 'Ministry' },
-  { value: 'operations', label: 'Operations' },
-  { value: 'programs', label: 'Programs' },
-  { value: 'research', label: 'Research' },
-  { value: 'student_services', label: 'Student Services' },
+  { value: 'general_labor', label: 'General Labor' },
+  { value: 'marketplace', label: 'Marketplace' },
+  { value: 'missions', label: 'Missions' },
+  { value: 'music', label: 'Music' },
+  { value: 'pastoral_ministry', label: 'Pastoral Ministry' },
+  { value: 'associate_pastor', label: 'Associate Pastor' },
+  { value: 'children_ministry', label: "Children's Ministry" },
+  { value: 'interim_pastor', label: 'Interim Pastor' },
+  { value: 'senior_pastor', label: 'Senior Pastor' },
+  { value: 'worship_pastor', label: 'Worship Pastor' },
+  { value: 'youth_pastor', label: 'Youth Pastor' },
+  { value: 'student_ministry', label: 'Student Ministry' },
   { value: 'teaching', label: 'Teaching' },
 ]
 
