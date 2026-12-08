@@ -186,12 +186,20 @@ export function buildConnectPageCategoryNavItems(rawPages: any[]): NavigationMen
 
   return CONNECT_PAGE_CATEGORIES.map((c) => {
     const path = CONNECT_PAGE_CATEGORY_PATHS[c.value]
+    const children = grouped.get(c.value) ?? []
+    if (c.value === 'presidents-office' && !children.some((child) => child.to === '/bcw')) {
+      children.push({
+        label: 'Better Christian Workplace',
+        to: '/bcw',
+        onSelect: () => navigateTo('/bcw'),
+      })
+    }
     return {
       label: c.label,
       icon: 'i-lucide-folder-open',
       to: path,
       onSelect: () => navigateTo(path),
-      children: grouped.get(c.value) ?? [],
+      children,
     }
   })
 }
@@ -230,6 +238,7 @@ export function resolveNavCategoryForPath(rawPages: any[], path: string): Connec
 export function isConnectDepartmentsPath(rawPages: any[], path: string): boolean {
   const normalizedPath = normalizeConnectPageLookupPath(path)
   if (normalizedPath === '/internal' || normalizedPath.startsWith('/internal/')) return true
+  if (normalizedPath === '/bcw' || normalizedPath.startsWith('/bcw/')) return true
   const isCategoryLanding = CONNECT_PAGE_CATEGORIES.some(
     (c) => normalizeConnectPageLookupPath(CONNECT_PAGE_CATEGORY_PATHS[c.value]) === normalizedPath,
   )

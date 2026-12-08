@@ -11,6 +11,8 @@ export const PAGE_EDITOR_GROUPS: Record<string, string[]> = {
   hr: ['/hr'],
   registrar: ['/registrar'],
   'theta-phi': ['/students/theta-phi'],
+  'mentored-ministry': ['/mentored-ministry'],
+  'staff-council': ['/staff/staff-council'],
 }
 
 export function normalizeEditorPath(path: string): string {

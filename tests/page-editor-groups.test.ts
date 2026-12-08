@@ -48,6 +48,18 @@ describe('canEditPageByGroups', () => {
     expect(canEditPageByGroups({ ...thetaPhi, pagePath: '/students/theta-phi/student-forums' })).toBe(true)
     expect(canEditPageByGroups({ ...thetaPhi, pagePath: '/students' })).toBe(false)
     expect(canEditPageByGroups({ ...thetaPhi, pagePath: '/students/theta-phi-extra' })).toBe(false)
+
+    const mentored = { isAdmin: false, groupSlugs: ['mentored-ministry'] }
+    expect(canEditPageByGroups({ ...mentored, pagePath: '/mentored-ministry' })).toBe(true)
+    expect(canEditPageByGroups({ ...mentored, pagePath: '/mentored-ministry/forms' })).toBe(true)
+    expect(canEditPageByGroups({ ...mentored, pagePath: '/mentored-ministry-extra' })).toBe(false)
+    expect(canEditPageByGroups({ ...mentored, pagePath: '/staff/staff-council' })).toBe(false)
+
+    const staffCouncil = { isAdmin: false, groupSlugs: ['staff-council'] }
+    expect(canEditPageByGroups({ ...staffCouncil, pagePath: '/staff/staff-council' })).toBe(true)
+    expect(canEditPageByGroups({ ...staffCouncil, pagePath: '/staff/staff-council/minutes' })).toBe(true)
+    expect(canEditPageByGroups({ ...staffCouncil, pagePath: '/staff' })).toBe(false)
+    expect(canEditPageByGroups({ ...staffCouncil, pagePath: '/staff/staff-council-extra' })).toBe(false)
   })
 
   it('denies staff without a mapped group', () => {
@@ -77,11 +89,13 @@ describe('path helpers', () => {
   })
 
   it('maps group slugs to prefixes', () => {
-    expect(editorPrefixesForGroups(['arp', 'hr', 'registrar', 'theta-phi', 'unknown'])).toEqual([
+    expect(editorPrefixesForGroups(['arp', 'hr', 'registrar', 'theta-phi', 'mentored-ministry', 'staff-council', 'unknown'])).toEqual([
       '/arp',
       '/hr',
       '/registrar',
       '/students/theta-phi',
+      '/mentored-ministry',
+      '/staff/staff-council',
     ])
   })
 })
