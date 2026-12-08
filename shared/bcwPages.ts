@@ -178,6 +178,11 @@ export const BCW_PAGES: BcwPage[] = [
             heading: 'Latest Updates',
             items: [
               {
+                label: '2026 Culture Action Plan',
+                href: '/api/connect-pages-media/file/Asbury-Seminary-2026-Culture-Action-Plan-final.pdf',
+                highlight: true,
+              },
+              {
                 label: '2026 Zoom Recording with Dr. Doug Waldo',
                 href: 'https://player.vimeo.com/video/1195660512?badge=0&autopause=0&player_id=0&app_id=58479',
                 highlight: true,
