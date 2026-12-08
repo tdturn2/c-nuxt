@@ -55,7 +55,7 @@
           </div>
         </section>
 
-        <section class="rounded-lg border border-gray-200 bg-gray-50 p-5 sm:p-6">
+        <section v-if="false" class="rounded-lg border border-gray-200 bg-gray-50 p-5 sm:p-6">
           <h2 class="text-lg font-semibold text-gray-900">Active Directory groups</h2>
           <p class="mt-1 text-sm text-gray-600">
             Groups from your Microsoft sign-in. Search to narrow the list.
