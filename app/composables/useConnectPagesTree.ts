@@ -189,7 +189,7 @@ export function buildConnectPageCategoryNavItems(rawPages: any[]): NavigationMen
     const children = grouped.get(c.value) ?? []
     if (c.value === 'presidents-office' && !children.some((child) => child.to === '/bcw')) {
       children.push({
-        label: 'Better Christian Workplace',
+        label: 'Best Christian Workplace',
         to: '/bcw',
         onSelect: () => navigateTo('/bcw'),
       })
